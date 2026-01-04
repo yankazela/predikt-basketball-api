@@ -1,0 +1,20 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "9f685b302adbc6913fd85d392881b5d8bff3d9eb946bfabe05da50eb8dcb57c5": {
+      "source": {
+        "path": "predikt-soccer-api-storage-dev.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "216661146730-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-216661146730-us-east-1",
+          "objectKey": "9f685b302adbc6913fd85d392881b5d8bff3d9eb946bfabe05da50eb8dcb57c5.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::216661146730:role/cdk-hnb659fds-file-publishing-role-216661146730-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

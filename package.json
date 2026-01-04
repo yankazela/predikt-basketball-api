@@ -1,0 +1,38 @@
+{
+  "name": "predikt-basketball-api",
+  "version": "0.1.0",
+  "bin": {
+    "predikt-basketball-api": "bin/predikt-basketball-api.js"
+  },
+  "scripts": {
+    "build": "node build-lambdas.js",
+    "watch": "tsc -w",
+    "test": "jest",
+    "cdk": "cdk"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "20.12.7",
+    "aws-cdk": "2.142.1",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.4.5"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.731.1",
+    "@aws-sdk/client-s3": "^3.722.0",
+    "@aws-sdk/lib-dynamodb": "^3.731.1",
+    "@types/aws-lambda": "^8.10.147",
+    "aws-cdk-lib": "2.142.1",
+    "aws-lambda": "^1.0.7",
+    "constructs": "^10.0.0",
+    "fantasydata-node-client": "^1.8.2",
+    "predikt-cdk-lib": "^0.1.7",
+    "predikt-global-config": "^0.3.0",
+    "predikt-sportsdata-lib": "^0.4.0",
+    "redis": "^4.7.0",
+    "source-map-support": "^0.5.21",
+    "uuid": "^11.1.0"
+  }
+}

@@ -1,0 +1,210 @@
+{
+ "Resources": {
+  "LiveGamesTable80D7E008": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "gameId",
+      "AttributeType": "N"
+     },
+     {
+      "AttributeName": "roundId",
+      "AttributeType": "N"
+     },
+     {
+      "AttributeName": "status",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "updatedUtc",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "StatusUpdatedIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "status",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "updatedUtc",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "gameId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "roundId",
+      "KeyType": "RANGE"
+     }
+    ],
+    "TableName": "predikt-soccer-api-livegames-dev"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-storage-dev/LiveGamesTable/Resource"
+   }
+  },
+  "PredictionsGamesTableD584C584": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "id",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "status",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "StatusIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "status",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "id",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "userId",
+      "KeyType": "RANGE"
+     }
+    ],
+    "TableName": "predikt-soccer-api-predictions-dev"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-storage-dev/PredictionsGamesTable/Resource"
+   }
+  },
+  "PrediktSoccerBucket7E986F35": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketName": "predikt-soccer-api-storage-dev",
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-storage-dev/PrediktSoccerBucket/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/zWKQQ7CIBREz9L95yvVhWs9gEl1byh8E0oLTQGbhnB3kcZkknl5My3yc4u8EatnUhk26h7TIwhpoKhXUpsVk1NFPkU/EtzetkIGf8J0jdJQ+MmdcoaOvIuLrM97DHOs899msE4RDv7w4RcsOTaD15ot0QY9EXZ7fwHpCcLwlgAAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-storage-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "LiveGamesTableArn": {
+   "Description": "DynamoDB table ARN for live games",
+   "Value": {
+    "Fn::GetAtt": [
+     "LiveGamesTable80D7E008",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "PrediktSoccerLiveGames-dev"
+   }
+  },
+  "PredictionsTableArn": {
+   "Description": "DynamoDB table ARN for predictions",
+   "Value": {
+    "Fn::GetAtt": [
+     "PredictionsGamesTableD584C584",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "PrediktSoccerPredictions-dev"
+   }
+  },
+  "PrediktSoccerBucketArn": {
+   "Description": "S3 bucket ARN for Predikt Soccer API",
+   "Value": {
+    "Fn::GetAtt": [
+     "PrediktSoccerBucket7E986F35",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "PrediktSoccerStorage-dev"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

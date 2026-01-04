@@ -1,0 +1,710 @@
+{
+  "version": "36.0.0",
+  "artifacts": {
+    "predikt-basketball-api-stack-dev.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "predikt-basketball-api-stack-dev.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "predikt-basketball-api-stack-dev": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://216661146730/us-east-1",
+      "properties": {
+        "templateFile": "predikt-basketball-api-stack-dev.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::216661146730:role/cdk-hnb659fds-deploy-role-216661146730-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::216661146730:role/cdk-hnb659fds-cfn-exec-role-216661146730-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-216661146730-us-east-1/3b20ebb5c9754cd3ff9e8b54f7b2af21387ee7b40b7f68ef101c9b9828d28f05.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "predikt-basketball-api-stack-dev.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::216661146730:role/cdk-hnb659fds-lookup-role-216661146730-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "predikt-basketball-api-stack-dev.assets"
+      ],
+      "metadata": {
+        "/predikt-basketball-api-stack-dev/ApiGateway/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGateway11E7F47B"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Deployment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayDeploymentA26796E89d9c0b3f52795e366df5b7ae09c15585"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/DeploymentStage.dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayDeploymentStagedev5A0070C9"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Endpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayEndpoint5AA8EC3A"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayOPTIONSFAD6DF6F"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapiBD54C415"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapiOPTIONSA7CF6F65"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballBFE1552E"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballOPTIONS76F2F7A4"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgames68F89807"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamesOPTIONSBCC5CFFF"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/POST/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.POST..api.basketball.games": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamesPOSTApiPermissionprediktbasketballapistackdevApiGateway0A16F925POSTapibasketballgames69A2B441"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/POST/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.POST..api.basketball.games": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamesPOSTApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925POSTapibasketballgamesE203E739"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamesPOSTEA14494A"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamescompetitionId86E9BDE0"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamescompetitionIdOPTIONS805573E8"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamescompetitionIdseasonDDD5A62B"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamescompetitionIdseasonOPTIONS74373C8D"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.games.{competitionId}.{season}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamescompetitionIdseasonGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballgamescompetitionIdseason3D41A367"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.games.{competitionId}.{season}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamescompetitionIdseasonGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballgamescompetitionIdseason215BF1CB"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballgamescompetitionIdseasonGET78BB0FA2"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballfeaturedE1B3A32B"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballfeaturedOPTIONSBFB90515"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.featured": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballfeaturedGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballfeatured681FDA16"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.featured": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballfeaturedGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballfeatured781DD214"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballfeaturedGET3565FB41"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballprediction71CB3464"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionOPTIONSA5A738D7"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionconfigsA9FBD1D2"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionconfigsOPTIONSD32C8A7E"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.prediction.configs": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionconfigsGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballpredictionconfigsC10623FC"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.prediction.configs": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionconfigsGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballpredictionconfigsB97F22D7"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionconfigsGET4D557F20"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionresults2443272C"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionresultsOPTIONS47D39546"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.prediction.results": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionresultsGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballpredictionresults5A274D58"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.prediction.results": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionresultsGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballpredictionresults45CC953B"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionresultsGET144176BC"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballlivegames104CFA4D"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballlivegamesOPTIONSB0B218AF"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.live-games": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballlivegamesGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballlivegames807F9E36"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.live-games": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballlivegamesGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballlivegames8948710E"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballlivegamesGET4470831A"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionsD2CCB835"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionsOPTIONS0927B78F"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/POST/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.POST..api.basketball.predictions": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionsPOSTApiPermissionprediktbasketballapistackdevApiGateway0A16F925POSTapibasketballpredictionsEED77ABE"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/POST/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.POST..api.basketball.predictions": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionsPOSTApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925POSTapibasketballpredictionsD03683EE"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayapibasketballpredictionsPOST76478607"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/PrediktVpc": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "fromVpcAttributes: 'privateSubnetIds' is a list token: the imported VPC will not work with constructs that require a list of subnets at synthesis time. Use 'Vpc.fromLookup()' or 'Fn.importListValue' instead. [ack: @aws-cdk/aws-ec2:vpcAttributeIsListTokenprivateSubnetIds]",
+            "trace": [
+              "Annotations.addMessage (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/core/lib/annotations.js:1:1608)",
+              "Annotations.addWarningV2 (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/core/lib/annotations.js:1:825)",
+              "new ImportedVpc (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:30450)",
+              "Function.fromVpcAttributes (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:8213)",
+              "new Network (/Users/furahakazadi/app/predikt-basketball-api/node_modules/predikt-cdk-lib/src/network/index.ts:10:24)",
+              "new PrediktBasketballApiStack (/Users/furahakazadi/app/predikt-basketball-api/cdk/lib/app/predikt-basketball-api-stack.ts:50:19)",
+              "Object.<anonymous> (/Users/furahakazadi/app/predikt-basketball-api/cdk/bin/predikt-basketball-api.ts:9:1)",
+              "Module._compile (node:internal/modules/cjs/loader:1256:14)",
+              "Module.m._compile (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/index.ts:1618:23)",
+              "Module._extensions..js (node:internal/modules/cjs/loader:1310:10)",
+              "Object.require.extensions.<computed> [as .ts] (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/index.ts:1621:12)",
+              "Module.load (node:internal/modules/cjs/loader:1119:32)",
+              "Function.Module._load (node:internal/modules/cjs/loader:960:12)",
+              "Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:86:12)",
+              "phase4 (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:649:14)",
+              "bootstrap (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:95:10)",
+              "main (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:55:10)",
+              "Object.<anonymous> (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:800:3)",
+              "Module._compile (node:internal/modules/cjs/loader:1256:14)",
+              "Object.Module._extensions..js (node:internal/modules/cjs/loader:1310:10)",
+              "Module.load (node:internal/modules/cjs/loader:1119:32)",
+              "Function.Module._load (node:internal/modules/cjs/loader:960:12)",
+              "Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:86:12)",
+              "node:internal/main/run_main_module:23:47"
+            ]
+          },
+          {
+            "type": "aws:cdk:warning",
+            "data": "fromVpcAttributes: 'availabilityZones' is a list token: the imported VPC will not work with constructs that require a list of subnets at synthesis time. Use 'Vpc.fromLookup()' or 'Fn.importListValue' instead. [ack: @aws-cdk/aws-ec2:vpcAttributeIsListTokenavailabilityZones]",
+            "trace": [
+              "Annotations.addMessage (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/core/lib/annotations.js:1:1608)",
+              "Annotations.addWarningV2 (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/core/lib/annotations.js:1:825)",
+              "new ImportedVpc (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:30450)",
+              "Function.fromVpcAttributes (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:8213)",
+              "new Network (/Users/furahakazadi/app/predikt-basketball-api/node_modules/predikt-cdk-lib/src/network/index.ts:10:24)",
+              "new PrediktBasketballApiStack (/Users/furahakazadi/app/predikt-basketball-api/cdk/lib/app/predikt-basketball-api-stack.ts:50:19)",
+              "Object.<anonymous> (/Users/furahakazadi/app/predikt-basketball-api/cdk/bin/predikt-basketball-api.ts:9:1)",
+              "Module._compile (node:internal/modules/cjs/loader:1256:14)",
+              "Module.m._compile (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/index.ts:1618:23)",
+              "Module._extensions..js (node:internal/modules/cjs/loader:1310:10)",
+              "Object.require.extensions.<computed> [as .ts] (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/index.ts:1621:12)",
+              "Module.load (node:internal/modules/cjs/loader:1119:32)",
+              "Function.Module._load (node:internal/modules/cjs/loader:960:12)",
+              "Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:86:12)",
+              "phase4 (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:649:14)",
+              "bootstrap (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:95:10)",
+              "main (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:55:10)",
+              "Object.<anonymous> (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:800:3)",
+              "Module._compile (node:internal/modules/cjs/loader:1256:14)",
+              "Object.Module._extensions..js (node:internal/modules/cjs/loader:1310:10)",
+              "Module.load (node:internal/modules/cjs/loader:1119:32)",
+              "Function.Module._load (node:internal/modules/cjs/loader:960:12)",
+              "Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:86:12)",
+              "node:internal/main/run_main_module:23:47"
+            ]
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/PrediktVpc/PrivateSubnet1": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "No routeTableId was provided to the subnet at 'predikt-basketball-api-stack-dev/PrediktVpc/PrivateSubnet1'. Attempting to read its .routeTable.routeTableId will return null/undefined. (More info: https://github.com/aws/aws-cdk/pull/3171) [ack: @aws-cdk/aws-ec2:noSubnetRouteTableId]",
+            "trace": [
+              "Annotations.addMessage (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/core/lib/annotations.js:1:1608)",
+              "Annotations.addWarningV2 (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/core/lib/annotations.js:1:825)",
+              "new ImportedSubnet (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:34578)",
+              "Function.fromSubnetAttributes (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:22562)",
+              "/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/util.js:1:2221",
+              "Array.map (<anonymous>)",
+              "ImportSubnetGroup.import (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/util.js:1:2139)",
+              "new ImportedVpc (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:31682)",
+              "Function.fromVpcAttributes (/Users/furahakazadi/app/predikt-basketball-api/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:8213)",
+              "new Network (/Users/furahakazadi/app/predikt-basketball-api/node_modules/predikt-cdk-lib/src/network/index.ts:10:24)",
+              "new PrediktBasketballApiStack (/Users/furahakazadi/app/predikt-basketball-api/cdk/lib/app/predikt-basketball-api-stack.ts:50:19)",
+              "Object.<anonymous> (/Users/furahakazadi/app/predikt-basketball-api/cdk/bin/predikt-basketball-api.ts:9:1)",
+              "Module._compile (node:internal/modules/cjs/loader:1256:14)",
+              "Module.m._compile (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/index.ts:1618:23)",
+              "Module._extensions..js (node:internal/modules/cjs/loader:1310:10)",
+              "Object.require.extensions.<computed> [as .ts] (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/index.ts:1621:12)",
+              "Module.load (node:internal/modules/cjs/loader:1119:32)",
+              "Function.Module._load (node:internal/modules/cjs/loader:960:12)",
+              "Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:86:12)",
+              "phase4 (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:649:14)",
+              "bootstrap (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:95:10)",
+              "main (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:55:10)",
+              "Object.<anonymous> (/Users/furahakazadi/app/predikt-basketball-api/node_modules/ts-node/src/bin.ts:800:3)",
+              "Module._compile (node:internal/modules/cjs/loader:1256:14)",
+              "Object.Module._extensions..js (node:internal/modules/cjs/loader:1310:10)",
+              "Module.load (node:internal/modules/cjs/loader:1119:32)",
+              "Function.Module._load (node:internal/modules/cjs/loader:960:12)",
+              "Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:86:12)",
+              "node:internal/main/run_main_module:23:47"
+            ]
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/SG-api-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SGapidevFB9DD1F5"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/ImportedRedisSG/from prediktbasketballapistackdevSGapidevDBD9E60D:6379": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ImportedRedisSGfromprediktbasketballapistackdevSGapidevDBD9E60D63791D03AE39"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-game-competitions-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchgamecompetitionsdevServiceRole2B77132F"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-game-competitions-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchgamecompetitionsdevServiceRoleDefaultPolicyE0F41EAE"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-game-competitions-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchgamecompetitionsdev0D39AC35"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-batch-games-competitions-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchbatchgamescompetitionsdevServiceRole6D79A202"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-batch-games-competitions-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchbatchgamescompetitionsdevServiceRoleDefaultPolicy98FE1029"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-batch-games-competitions-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchbatchgamescompetitionsdevE4B475EC"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-cached-games-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetcachedgamesdevServiceRole16238FC6"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-cached-games-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetcachedgamesdevServiceRoleDefaultPolicyFEDF6D94"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-cached-games-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetcachedgamesdevFEC50D09"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-live-games-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchlivegamesdevServiceRole658FFEAD"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-live-games-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchlivegamesdevServiceRoleDefaultPolicy3680309E"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-live-games-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchlivegamesdev175C8BAF"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-create-prediction-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapicreatepredictiondevServiceRole9D2A0374"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-create-prediction-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapicreatepredictiondevServiceRoleDefaultPolicy0A797D84"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-create-prediction-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapicreatepredictiondev9CD8E7BA"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-areas-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchareasdevServiceRole48F6AF20"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-areas-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchareasdevServiceRoleDefaultPolicy759B85A5"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-areas-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchareasdevB4BF17DB"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-competitions-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchcompetitionsdevServiceRoleB384735B"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-competitions-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchcompetitionsdevServiceRoleDefaultPolicyAEC490C9"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-competitions-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchcompetitionsdev863D2EAE"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-featured-games-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchfeaturedgamesdevServiceRoleB9480190"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-featured-games-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchfeaturedgamesdevServiceRoleDefaultPolicyCC37871F"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-featured-games-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapifetchfeaturedgamesdev31490314"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-featured-games-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetfeaturedgamesdevServiceRole45AD8211"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-featured-games-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetfeaturedgamesdevServiceRoleDefaultPolicy1CD6C60B"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-featured-games-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetfeaturedgamesdev365376E5"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-prediction-configs-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetpredictionconfigsdevServiceRole43394CF3"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-prediction-configs-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetpredictionconfigsdevServiceRoleDefaultPolicy81C8F60A"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-prediction-configs-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetpredictionconfigsdevAC9D9F91"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-results-configs-dev/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetresultsconfigsdevServiceRole7141E6AF"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-results-configs-dev/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetresultsconfigsdevServiceRoleDefaultPolicy4F2DA447"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-get-results-configs-dev/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapigetresultsconfigsdev3109AE04"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/predikt-basketball-api-auth-dev": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prediktbasketballapiauthdev"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/Every5MinutesRule/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Every5MinutesRuleE160EFDC"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/Every5MinutesRule/AllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchlivegamesdevD6F55FC9": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Every5MinutesRuleAllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchlivegamesdevD6F55FC9BD69F0AB"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/Every48HoursRule/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Every48HoursRule02B400B8"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/Every48HoursRule/AllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchareasdev6FAAF14E": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Every48HoursRuleAllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchareasdev6FAAF14E322FE774"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/Every48HoursRule/AllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchcompetitionsdev1E539AE4": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Every48HoursRuleAllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchcompetitionsdev1E539AE4A23CDE91"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/Every12HoursRule/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Every12HoursRule61FC3717"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/Every12HoursRule/AllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchfeaturedgamesdev7D9A84CE": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Every12HoursRuleAllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchfeaturedgamesdev7D9A84CE278C1DCF"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/predikt-basketball-api-stack-dev/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "predikt-basketball-api-stack-dev"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

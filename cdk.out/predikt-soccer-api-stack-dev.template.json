@@ -1,0 +1,3841 @@
+{
+ "Resources": {
+  "ApiGateway11E7F47B": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "Soccer API Gateway",
+    "Name": "predikt-soccer-api-gateway-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Resource"
+   }
+  },
+  "ApiGatewayDeploymentA26796E81c353c7392053f43eece5632bf9a0c1b": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Soccer API Gateway",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "DependsOn": [
+    "ApiGatewayapiOPTIONSA7CF6F65",
+    "ApiGatewayapiBD54C415",
+    "ApiGatewayapisoccerfeaturedGET178AB07F",
+    "ApiGatewayapisoccerfeaturedOPTIONS6C377363",
+    "ApiGatewayapisoccerfeatured303A29EE",
+    "ApiGatewayapisoccergamescompetitionIdseasonGET90A7B19E",
+    "ApiGatewayapisoccergamescompetitionIdseasonOPTIONS030EC4B1",
+    "ApiGatewayapisoccergamescompetitionIdseason1795711C",
+    "ApiGatewayapisoccergamescompetitionIdOPTIONSA99168DA",
+    "ApiGatewayapisoccergamescompetitionId1ABAAB68",
+    "ApiGatewayapisoccergamesOPTIONSCACBE5AA",
+    "ApiGatewayapisoccergamesPOST9062BEB2",
+    "ApiGatewayapisoccergames4BB7D11A",
+    "ApiGatewayapisoccerlivegamesGETA4C197D4",
+    "ApiGatewayapisoccerlivegamesOPTIONS25863C8C",
+    "ApiGatewayapisoccerlivegames13A84680",
+    "ApiGatewayapisoccerOPTIONSCFC6926D",
+    "ApiGatewayapisoccerpredictionconfigsGET2730F11C",
+    "ApiGatewayapisoccerpredictionconfigsOPTIONS8FFC7BF9",
+    "ApiGatewayapisoccerpredictionconfigs2D3A67B2",
+    "ApiGatewayapisoccerpredictionOPTIONS17003B57",
+    "ApiGatewayapisoccerprediction31AF1D91",
+    "ApiGatewayapisoccerpredictionresultsGETAE6D0855",
+    "ApiGatewayapisoccerpredictionresultsOPTIONS81E6218D",
+    "ApiGatewayapisoccerpredictionresults5E74B178",
+    "ApiGatewayapisoccerpredictionsOPTIONSC074D6E6",
+    "ApiGatewayapisoccerpredictionsPOST2935DE43",
+    "ApiGatewayapisoccerpredictionsED71E47A",
+    "ApiGatewayapisoccer446DFAF1",
+    "ApiGatewayOPTIONSFAD6DF6F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Deployment/Resource"
+   }
+  },
+  "ApiGatewayDeploymentStagedev5A0070C9": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "ApiGatewayDeploymentA26796E81c353c7392053f43eece5632bf9a0c1b"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    },
+    "StageName": "dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/DeploymentStage.dev/Resource"
+   }
+  },
+  "ApiGatewayOPTIONSFAD6DF6F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "ApiGateway11E7F47B",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapiBD54C415": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "ApiGateway11E7F47B",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "api",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/Resource"
+   }
+  },
+  "ApiGatewayapiOPTIONSA7CF6F65": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapiBD54C415"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccer446DFAF1": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapiBD54C415"
+    },
+    "PathPart": "soccer",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/Resource"
+   }
+  },
+  "ApiGatewayapisoccerOPTIONSCFC6926D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccer446DFAF1"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccergames4BB7D11A": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccer446DFAF1"
+    },
+    "PathPart": "games",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/Resource"
+   }
+  },
+  "ApiGatewayapisoccergamesOPTIONSCACBE5AA": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccergames4BB7D11A"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccergamesPOSTApiPermissionprediktsoccerapistackdevApiGatewayC8534EA6POSTapisoccergames30C746E0": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchbatchgamescompetitionsdevA277B924",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/POST/api/soccer/games"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/POST/ApiPermission.prediktsoccerapistackdevApiGatewayC8534EA6.POST..api.soccer.games"
+   }
+  },
+  "ApiGatewayapisoccergamesPOSTApiPermissionTestprediktsoccerapistackdevApiGatewayC8534EA6POSTapisoccergames80C16554": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchbatchgamescompetitionsdevA277B924",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/POST/api/soccer/games"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/POST/ApiPermission.Test.prediktsoccerapistackdevApiGatewayC8534EA6.POST..api.soccer.games"
+   }
+  },
+  "ApiGatewayapisoccergamesPOST9062BEB2": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktsoccerapiauthdev"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktsoccerapifetchbatchgamescompetitionsdevA277B924",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccergames4BB7D11A"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/POST/Resource"
+   }
+  },
+  "ApiGatewayapisoccergamescompetitionId1ABAAB68": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccergames4BB7D11A"
+    },
+    "PathPart": "{competitionId}",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/{competitionId}/Resource"
+   }
+  },
+  "ApiGatewayapisoccergamescompetitionIdOPTIONSA99168DA": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccergamescompetitionId1ABAAB68"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/{competitionId}/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccergamescompetitionIdseason1795711C": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccergamescompetitionId1ABAAB68"
+    },
+    "PathPart": "{season}",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/{competitionId}/{season}/Resource"
+   }
+  },
+  "ApiGatewayapisoccergamescompetitionIdseasonOPTIONS030EC4B1": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccergamescompetitionIdseason1795711C"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/{competitionId}/{season}/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccergamescompetitionIdseasonGETApiPermissionprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccergamescompetitionIdseason918CA434": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchgamecompetitionsdevDAD71B12",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/soccer/games/*/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/{competitionId}/{season}/GET/ApiPermission.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.games.{competitionId}.{season}"
+   }
+  },
+  "ApiGatewayapisoccergamescompetitionIdseasonGETApiPermissionTestprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccergamescompetitionIdseasonF77CC75C": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchgamecompetitionsdevDAD71B12",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/soccer/games/*/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/{competitionId}/{season}/GET/ApiPermission.Test.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.games.{competitionId}.{season}"
+   }
+  },
+  "ApiGatewayapisoccergamescompetitionIdseasonGET90A7B19E": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktsoccerapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktsoccerapifetchgamecompetitionsdevDAD71B12",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccergamescompetitionIdseason1795711C"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/games/{competitionId}/{season}/GET/Resource"
+   }
+  },
+  "ApiGatewayapisoccerfeatured303A29EE": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccer446DFAF1"
+    },
+    "PathPart": "featured",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/featured/Resource"
+   }
+  },
+  "ApiGatewayapisoccerfeaturedOPTIONS6C377363": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerfeatured303A29EE"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/featured/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccerfeaturedGETApiPermissionprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccerfeatured53474255": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetfeaturedgamesdev4E79FD64",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/soccer/featured"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/featured/GET/ApiPermission.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.featured"
+   }
+  },
+  "ApiGatewayapisoccerfeaturedGETApiPermissionTestprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccerfeatured1FCF8B58": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetfeaturedgamesdev4E79FD64",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/soccer/featured"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/featured/GET/ApiPermission.Test.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.featured"
+   }
+  },
+  "ApiGatewayapisoccerfeaturedGET178AB07F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktsoccerapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktsoccerapigetfeaturedgamesdev4E79FD64",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerfeatured303A29EE"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/featured/GET/Resource"
+   }
+  },
+  "ApiGatewayapisoccerprediction31AF1D91": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccer446DFAF1"
+    },
+    "PathPart": "prediction",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionOPTIONS17003B57": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerprediction31AF1D91"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionconfigs2D3A67B2": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccerprediction31AF1D91"
+    },
+    "PathPart": "configs",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/configs/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionconfigsOPTIONS8FFC7BF9": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerpredictionconfigs2D3A67B2"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/configs/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionconfigsGETApiPermissionprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccerpredictionconfigs1D3257E2": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetpredictionconfigsdev0E1FE2FA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/soccer/prediction/configs"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/configs/GET/ApiPermission.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.prediction.configs"
+   }
+  },
+  "ApiGatewayapisoccerpredictionconfigsGETApiPermissionTestprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccerpredictionconfigsA8681B01": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetpredictionconfigsdev0E1FE2FA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/soccer/prediction/configs"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/configs/GET/ApiPermission.Test.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.prediction.configs"
+   }
+  },
+  "ApiGatewayapisoccerpredictionconfigsGET2730F11C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktsoccerapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktsoccerapigetpredictionconfigsdev0E1FE2FA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerpredictionconfigs2D3A67B2"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/configs/GET/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionresults5E74B178": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccerprediction31AF1D91"
+    },
+    "PathPart": "results",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/results/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionresultsOPTIONS81E6218D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerpredictionresults5E74B178"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/results/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionresultsGETApiPermissionprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccerpredictionresults88489A69": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetresultsconfigsdevAA957C87",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/soccer/prediction/results"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/results/GET/ApiPermission.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.prediction.results"
+   }
+  },
+  "ApiGatewayapisoccerpredictionresultsGETApiPermissionTestprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccerpredictionresults5C487F73": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetresultsconfigsdevAA957C87",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/soccer/prediction/results"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/results/GET/ApiPermission.Test.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.prediction.results"
+   }
+  },
+  "ApiGatewayapisoccerpredictionresultsGETAE6D0855": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktsoccerapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktsoccerapigetresultsconfigsdevAA957C87",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerpredictionresults5E74B178"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/prediction/results/GET/Resource"
+   }
+  },
+  "ApiGatewayapisoccerlivegames13A84680": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccer446DFAF1"
+    },
+    "PathPart": "live-games",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/live-games/Resource"
+   }
+  },
+  "ApiGatewayapisoccerlivegamesOPTIONS25863C8C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerlivegames13A84680"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/live-games/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccerlivegamesGETApiPermissionprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccerlivegames37A2E98D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetcachedgamesdev9BD11899",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/soccer/live-games"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/live-games/GET/ApiPermission.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.live-games"
+   }
+  },
+  "ApiGatewayapisoccerlivegamesGETApiPermissionTestprediktsoccerapistackdevApiGatewayC8534EA6GETapisoccerlivegamesEC691E5D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetcachedgamesdev9BD11899",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/soccer/live-games"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/live-games/GET/ApiPermission.Test.prediktsoccerapistackdevApiGatewayC8534EA6.GET..api.soccer.live-games"
+   }
+  },
+  "ApiGatewayapisoccerlivegamesGETA4C197D4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktsoccerapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktsoccerapigetcachedgamesdev9BD11899",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerlivegames13A84680"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/live-games/GET/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionsED71E47A": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapisoccer446DFAF1"
+    },
+    "PathPart": "predictions",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/predictions/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionsOPTIONSC074D6E6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerpredictionsED71E47A"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/predictions/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapisoccerpredictionsPOSTApiPermissionprediktsoccerapistackdevApiGatewayC8534EA6POSTapisoccerpredictionsA4111C3D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapicreatepredictiondev4018C584",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/POST/api/soccer/predictions"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/predictions/POST/ApiPermission.prediktsoccerapistackdevApiGatewayC8534EA6.POST..api.soccer.predictions"
+   }
+  },
+  "ApiGatewayapisoccerpredictionsPOSTApiPermissionTestprediktsoccerapistackdevApiGatewayC8534EA6POSTapisoccerpredictionsFBED47C4": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapicreatepredictiondev4018C584",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/POST/api/soccer/predictions"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/predictions/POST/ApiPermission.Test.prediktsoccerapistackdevApiGatewayC8534EA6.POST..api.soccer.predictions"
+   }
+  },
+  "ApiGatewayapisoccerpredictionsPOST2935DE43": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktsoccerapiauthdev"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktsoccerapicreatepredictiondev4018C584",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapisoccerpredictionsED71E47A"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ApiGateway/Default/api/soccer/predictions/POST/Resource"
+   }
+  },
+  "SGapidevFB9DD1F5": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Lambda",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Fn::ImportValue": "predikt-global-config-vpc-dev"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/SG-api-dev/Resource"
+   }
+  },
+  "ImportedRedisSGfromprediktsoccerapistackdevSGapidevA97ED3FA6379A26B17B1": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow Lambda to access Redis",
+    "FromPort": 6379,
+    "GroupId": {
+     "Fn::ImportValue": "RedisSecurityGroupId-dev"
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "SGapidevFB9DD1F5",
+      "GroupId"
+     ]
+    },
+    "ToPort": 6379
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/ImportedRedisSG/from prediktsoccerapistackdevSGapidevA97ED3FA:6379"
+   }
+  },
+  "prediktsoccerapifetchgamecompetitionsdevServiceRoleD613D10C": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-game-competitions-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapifetchgamecompetitionsdevServiceRoleDefaultPolicy7C07BA67": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapifetchgamecompetitionsdevServiceRoleDefaultPolicy7C07BA67",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapifetchgamecompetitionsdevServiceRoleD613D10C"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-game-competitions-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapifetchgamecompetitionsdevDAD71B12": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "fa416b8290047c33cfcd539675b1811f1d4cdf22f9a4080c3bc3f5a523ac47d4.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchgamecompetitionsdevServiceRoleD613D10C",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapifetchgamecompetitionsdevServiceRoleDefaultPolicy7C07BA67",
+    "prediktsoccerapifetchgamecompetitionsdevServiceRoleD613D10C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-game-competitions-dev/Resource",
+    "aws:asset:path": "asset.fa416b8290047c33cfcd539675b1811f1d4cdf22f9a4080c3bc3f5a523ac47d4",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapifetchbatchgamescompetitionsdevServiceRole87B935C5": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-batch-games-competitions-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapifetchbatchgamescompetitionsdevServiceRoleDefaultPolicy95498E42": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapifetchbatchgamescompetitionsdevServiceRoleDefaultPolicy95498E42",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapifetchbatchgamescompetitionsdevServiceRole87B935C5"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-batch-games-competitions-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapifetchbatchgamescompetitionsdevA277B924": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "fa416b8290047c33cfcd539675b1811f1d4cdf22f9a4080c3bc3f5a523ac47d4.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetchBatch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchbatchgamescompetitionsdevServiceRole87B935C5",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapifetchbatchgamescompetitionsdevServiceRoleDefaultPolicy95498E42",
+    "prediktsoccerapifetchbatchgamescompetitionsdevServiceRole87B935C5"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-batch-games-competitions-dev/Resource",
+    "aws:asset:path": "asset.fa416b8290047c33cfcd539675b1811f1d4cdf22f9a4080c3bc3f5a523ac47d4",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapigetcachedgamesdevServiceRole00C9DBEC": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-cached-games-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapigetcachedgamesdevServiceRoleDefaultPolicy3DB684C2": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapigetcachedgamesdevServiceRoleDefaultPolicy3DB684C2",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapigetcachedgamesdevServiceRole00C9DBEC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-cached-games-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapigetcachedgamesdev9BD11899": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "6eb26a19032782c66f76480a1f3dfaa621bc542fa80ad41951135cd68a0c4610.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.getCachedGames",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetcachedgamesdevServiceRole00C9DBEC",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapigetcachedgamesdevServiceRoleDefaultPolicy3DB684C2",
+    "prediktsoccerapigetcachedgamesdevServiceRole00C9DBEC"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-cached-games-dev/Resource",
+    "aws:asset:path": "asset.6eb26a19032782c66f76480a1f3dfaa621bc542fa80ad41951135cd68a0c4610",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapifetchlivegamesdevServiceRole39B4312F": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-live-games-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapifetchlivegamesdevServiceRoleDefaultPolicy043A217D": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerLiveGames-dev"
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapifetchlivegamesdevServiceRoleDefaultPolicy043A217D",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapifetchlivegamesdevServiceRole39B4312F"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-live-games-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapifetchlivegamesdev6978C478": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "6eb26a19032782c66f76480a1f3dfaa621bc542fa80ad41951135cd68a0c4610.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "LIVE_GAMES_TABLE_NAME": {
+       "Fn::Select": [
+        1,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerLiveGames-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchlivegamesdevServiceRole39B4312F",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapifetchlivegamesdevServiceRoleDefaultPolicy043A217D",
+    "prediktsoccerapifetchlivegamesdevServiceRole39B4312F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-live-games-dev/Resource",
+    "aws:asset:path": "asset.6eb26a19032782c66f76480a1f3dfaa621bc542fa80ad41951135cd68a0c4610",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapicreatepredictiondevServiceRole6E19B2FC": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-create-prediction-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapicreatepredictiondevServiceRoleDefaultPolicy9FF2D4A8": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerPredictions-dev"
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapicreatepredictiondevServiceRoleDefaultPolicy9FF2D4A8",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapicreatepredictiondevServiceRole6E19B2FC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-create-prediction-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapicreatepredictiondev4018C584": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "750fd246318267f917f3951e70a5c05eb22e5ea5f8d1b20715dd17b672db6a07.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "PREDICTIONS_TABLE_NAME": {
+       "Fn::Select": [
+        1,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerPredictions-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.create",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapicreatepredictiondevServiceRole6E19B2FC",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapicreatepredictiondevServiceRoleDefaultPolicy9FF2D4A8",
+    "prediktsoccerapicreatepredictiondevServiceRole6E19B2FC"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-create-prediction-dev/Resource",
+    "aws:asset:path": "asset.750fd246318267f917f3951e70a5c05eb22e5ea5f8d1b20715dd17b672db6a07",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapifetchareasdevServiceRoleD184B40F": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-areas-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapifetchareasdevServiceRoleDefaultPolicyFA916B96": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapifetchareasdevServiceRoleDefaultPolicyFA916B96",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapifetchareasdevServiceRoleD184B40F"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-areas-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapifetchareasdev09ED1975": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "b47a3a3bc3638a5e2500c8369d096994f4cf49e647c99c0ab84e18a4c41e85bc.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchareasdevServiceRoleD184B40F",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapifetchareasdevServiceRoleDefaultPolicyFA916B96",
+    "prediktsoccerapifetchareasdevServiceRoleD184B40F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-areas-dev/Resource",
+    "aws:asset:path": "asset.b47a3a3bc3638a5e2500c8369d096994f4cf49e647c99c0ab84e18a4c41e85bc",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapifetchcompetitionsdevServiceRole32FD10C0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-competitions-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapifetchcompetitionsdevServiceRoleDefaultPolicy05D8B86E": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapifetchcompetitionsdevServiceRoleDefaultPolicy05D8B86E",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapifetchcompetitionsdevServiceRole32FD10C0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-competitions-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapifetchcompetitionsdevE403D02A": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "2e876dfa54f25a3c0e1bffb66e9a17f1e9533173eb44548ff7b2abb7bad80054.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchcompetitionsdevServiceRole32FD10C0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapifetchcompetitionsdevServiceRoleDefaultPolicy05D8B86E",
+    "prediktsoccerapifetchcompetitionsdevServiceRole32FD10C0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-competitions-dev/Resource",
+    "aws:asset:path": "asset.2e876dfa54f25a3c0e1bffb66e9a17f1e9533173eb44548ff7b2abb7bad80054",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapifetchfeaturedgamesdevServiceRole0349F1E6": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-featured-games-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapifetchfeaturedgamesdevServiceRoleDefaultPolicyCD311894": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapifetchfeaturedgamesdevServiceRoleDefaultPolicyCD311894",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapifetchfeaturedgamesdevServiceRole0349F1E6"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-featured-games-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapifetchfeaturedgamesdevF50EC422": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "0325babdf63a856914bd5b82644221b39c54ca14a5a1f7b01f2998bcfb7bcee3.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchfeaturedgamesdevServiceRole0349F1E6",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapifetchfeaturedgamesdevServiceRoleDefaultPolicyCD311894",
+    "prediktsoccerapifetchfeaturedgamesdevServiceRole0349F1E6"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-fetch-featured-games-dev/Resource",
+    "aws:asset:path": "asset.0325babdf63a856914bd5b82644221b39c54ca14a5a1f7b01f2998bcfb7bcee3",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapigetfeaturedgamesdevServiceRoleA7C47671": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-featured-games-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapigetfeaturedgamesdevServiceRoleDefaultPolicy1D62D298": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapigetfeaturedgamesdevServiceRoleDefaultPolicy1D62D298",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapigetfeaturedgamesdevServiceRoleA7C47671"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-featured-games-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapigetfeaturedgamesdev4E79FD64": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "0325babdf63a856914bd5b82644221b39c54ca14a5a1f7b01f2998bcfb7bcee3.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.get",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetfeaturedgamesdevServiceRoleA7C47671",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapigetfeaturedgamesdevServiceRoleDefaultPolicy1D62D298",
+    "prediktsoccerapigetfeaturedgamesdevServiceRoleA7C47671"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-featured-games-dev/Resource",
+    "aws:asset:path": "asset.0325babdf63a856914bd5b82644221b39c54ca14a5a1f7b01f2998bcfb7bcee3",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapigetpredictionconfigsdevServiceRole7BA3A2FF": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-prediction-configs-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapigetpredictionconfigsdevServiceRoleDefaultPolicy8B18C1B0": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapigetpredictionconfigsdevServiceRoleDefaultPolicy8B18C1B0",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapigetpredictionconfigsdevServiceRole7BA3A2FF"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-prediction-configs-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapigetpredictionconfigsdev0E1FE2FA": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "162bb22996a7d523dfa5dc3fd9906071cad45a6802871f4eaf90c7098363d4c4.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.get",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetpredictionconfigsdevServiceRole7BA3A2FF",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapigetpredictionconfigsdevServiceRoleDefaultPolicy8B18C1B0",
+    "prediktsoccerapigetpredictionconfigsdevServiceRole7BA3A2FF"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-prediction-configs-dev/Resource",
+    "aws:asset:path": "asset.162bb22996a7d523dfa5dc3fd9906071cad45a6802871f4eaf90c7098363d4c4",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapigetresultsconfigsdevServiceRole8FB070C9": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-results-configs-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktsoccerapigetresultsconfigsdevServiceRoleDefaultPolicy99AF56C3": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktSoccerStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktSoccerStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktsoccerapigetresultsconfigsdevServiceRoleDefaultPolicy99AF56C3",
+    "Roles": [
+     {
+      "Ref": "prediktsoccerapigetresultsconfigsdevServiceRole8FB070C9"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-results-configs-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktsoccerapigetresultsconfigsdevAA957C87": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "162bb22996a7d523dfa5dc3fd9906071cad45a6802871f4eaf90c7098363d4c4.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktSoccerStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.getResultTypes",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktsoccerapigetresultsconfigsdevServiceRole8FB070C9",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktsoccerapigetresultsconfigsdevServiceRoleDefaultPolicy99AF56C3",
+    "prediktsoccerapigetresultsconfigsdevServiceRole8FB070C9"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-get-results-configs-dev/Resource",
+    "aws:asset:path": "asset.162bb22996a7d523dfa5dc3fd9906071cad45a6802871f4eaf90c7098363d4c4",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktsoccerapiauthdev": {
+   "Type": "AWS::ApiGateway::Authorizer",
+   "Properties": {
+    "IdentitySource": "method.request.header.Authorization",
+    "Name": "authorizer-dev",
+    "ProviderARNs": [
+     {
+      "Fn::ImportValue": "UserPoolArn-dev"
+     }
+    ],
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    },
+    "Type": "COGNITO_USER_POOLS"
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/predikt-soccer-api-auth-dev"
+   }
+  },
+  "Every5MinutesRuleE160EFDC": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "cron(*/5 * * * ? *)",
+    "State": "DISABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "prediktsoccerapifetchlivegamesdev6978C478",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/Every5MinutesRule/Resource"
+   }
+  },
+  "Every5MinutesRuleAllowEventRuleprediktsoccerapistackdevprediktsoccerapifetchlivegamesdev2E06ACEE23AC6BDA": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchlivegamesdev6978C478",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "Every5MinutesRuleE160EFDC",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/Every5MinutesRule/AllowEventRuleprediktsoccerapistackdevprediktsoccerapifetchlivegamesdev2E06ACEE"
+   }
+  },
+  "Every48HoursRule02B400B8": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "rate(2 days)",
+    "State": "DISABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "prediktsoccerapifetchareasdev09ED1975",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     },
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "prediktsoccerapifetchcompetitionsdevE403D02A",
+        "Arn"
+       ]
+      },
+      "Id": "Target1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/Every48HoursRule/Resource"
+   }
+  },
+  "Every48HoursRuleAllowEventRuleprediktsoccerapistackdevprediktsoccerapifetchareasdev7ED35E8210F94AB6": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchareasdev09ED1975",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "Every48HoursRule02B400B8",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/Every48HoursRule/AllowEventRuleprediktsoccerapistackdevprediktsoccerapifetchareasdev7ED35E82"
+   }
+  },
+  "Every48HoursRuleAllowEventRuleprediktsoccerapistackdevprediktsoccerapifetchcompetitionsdev381B93B043FBF580": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchcompetitionsdevE403D02A",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "Every48HoursRule02B400B8",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/Every48HoursRule/AllowEventRuleprediktsoccerapistackdevprediktsoccerapifetchcompetitionsdev381B93B0"
+   }
+  },
+  "Every12HoursRule61FC3717": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "rate(12 hours)",
+    "State": "DISABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "prediktsoccerapifetchfeaturedgamesdevF50EC422",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/Every12HoursRule/Resource"
+   }
+  },
+  "Every12HoursRuleAllowEventRuleprediktsoccerapistackdevprediktsoccerapifetchfeaturedgamesdevF98648DC825C7423": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktsoccerapifetchfeaturedgamesdevF50EC422",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "Every12HoursRule61FC3717",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/Every12HoursRule/AllowEventRuleprediktsoccerapistackdevprediktsoccerapifetchfeaturedgamesdevF98648DC"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/32QTU/DMAyGf8vuaaCFA9cNBOKAmAb3KU1N57VNqjjZVKr8d5y1hZ2QIvnx6w85byHz+0LmK3WmTFdN1mIpxw+vdCNY2o+qx1p5OKtBjjsgv+5RPH6ZBZ+gb+3QgfFJvcp4RQ1Jm4D7bXAaNopAvIE/2CoVZ1qq8+ZfXgcuO/wGF0WrurJScmR5C65DIrRGPAejfQKWF44CdMGfAB0c+uHF2dBfLvlXeDW1A6IoqsGozlal/FRlOx1Md3ITdAP+kqHq2AvbTuemuLUt6iGlE0We2Csi8CTXKQg4sSnEY2Ee4xhjovfg++D/LLj0J9PQ1Nd+RGFsBfJIN6f8QfK7XR0JMXPBeOxA7qb4A1AAwvzQAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-stack-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ApiGatewayEndpoint5AA8EC3A": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "ApiGateway11E7F47B"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+      },
+      "/"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

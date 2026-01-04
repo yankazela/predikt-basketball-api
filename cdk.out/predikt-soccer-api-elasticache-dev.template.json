@@ -1,0 +1,96 @@
+{
+ "Resources": {
+  "SGstoragedevDFEB7EEA": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Lambda",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Fn::ImportValue": "predikt-global-config-vpc-dev"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-elasticache-dev/SG-storage-dev/Resource"
+   }
+  },
+  "RedisSubnetGroup": {
+   "Type": "AWS::ElastiCache::SubnetGroup",
+   "Properties": {
+    "Description": "Subnet group for Redis",
+    "SubnetIds": {
+     "Fn::Split": [
+      ",",
+      {
+       "Fn::ImportValue": "predikt-global-config-subnets-dev"
+      }
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-elasticache-dev/RedisSubnetGroup"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/1WMTQrCMBCFz9J9Mtrgwr0Ll0I9gKTTEaetSUlmFCm9uynqQnjwfj54Duqdg7ryz2yxG+zILcxn8TiYhnLUhGQKu8yErgBCTSyvY4o6mcM1/A2LodFnYfR4I1iptoHky0o/qUwqa/p9LybEjqDPm0e9h6Jt1WdmmzQI3wmaj78BPS4FjqYAAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-soccer-api-elasticache-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "RedisSgIddev": {
+   "Value": {
+    "Fn::GetAtt": [
+     "SGstoragedevDFEB7EEA",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "RedisSecurityGroupId-dev"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

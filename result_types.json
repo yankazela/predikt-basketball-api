@@ -1,0 +1,256 @@
+[
+    {
+        "id": "1",
+        "label": "1X2 Chance",
+        "results": [
+            {
+                "id": "1a", 
+                "type": "team",
+                "for": "homeTeamName",
+                "name": "Home",
+                "display": "Win"
+            },
+            {
+                "id": "1c",
+                "type": "draw",
+                "for": "draw",
+                "name": "Draw",
+                "display": "Draw"
+            },
+            {
+                "id": "1b",
+                "type": "team",
+                "for": "awayTeamName",
+                "name": "Away",
+                "display": "Win"
+            }
+        ]
+    },
+    {
+        "id": "2",
+        "label": "1X2 Half-Time",
+        "results": [
+            {
+                "id": "2a", 
+                "type": "team",
+                "for": "homeTeamName",
+                "name": "HT Home",
+                "display": "HT Win"
+            },
+            {
+                "id": "2c",
+                "type": "draw",
+                "for": "draw",
+                "name": "HT Draw",
+                "display": "HT Draw"
+            },
+            {
+                "id": "2b",
+                "type": "team",
+                "for": "awayTeamName",
+                "name": "HT Away",
+                "display": "HT Win"
+            }
+        ]
+    },
+    {
+        "id": "3",
+        "label": "Double Chance",
+        "results": [
+            {
+                "id": "3a", 
+                "type": "team",
+                "for": "homeTeamName",
+                "name": "Win/Draw",
+                "display": "Win/Draw"
+            },
+            {
+                "id": "3c",
+                "type": "draw",
+                "for": "draw",
+                "name": "Win/Win",
+                "display": "Win/Win"
+            },
+            {
+                "id": "3b",
+                "type": "team",
+                "for": "awayTeamName",
+                "name": "Win/Draw",
+                "display": "Win/Draw"
+            }
+        ]
+    },
+    {
+        "id": "4",
+        "label": "Both Teams to Score",
+        "results": [
+            {
+                "id": "4a", 
+                "type": "yes",
+                "for": "yes",
+                "name": "Yes",
+                "display": "Yes"
+            },
+            {
+                "id": "4b",
+                "type": "no",
+                "for": "no",
+                "name": "No",
+                "display": "No"
+            }
+        ]
+    },
+    {
+        "id": "5",
+        "label": "Handicap",
+        "results": [
+            {
+                "id": "5a", 
+                "type": "team",
+                "for": "homeTeamName",
+                "name": "Home (0:1)",
+                "display": "Home (0:1)"
+            },
+            {
+                "id": "5c",
+                "type": "draw",
+                "for": "draw",
+                "name": "Draw (0:1)",
+                "display": "Draw (0:1)"
+            },
+            {
+                "id": "5b",
+                "type": "team",
+                "for": "awayTeamName",
+                "name": "Away (0:1)",
+                "display": "Away (0:1)"
+            }
+        ]
+    },
+    {
+        "id": "6",
+        "label": "Over / Under",
+       "children": [
+        {
+            "id": "7",
+            "label": "Over 0.5",
+            "results": [
+                {
+                    "id": "7a",
+                    "type": "over",
+                    "for": "over",
+                    "name": "Over 0.5",
+                    "display": "Over 0.5"
+                },
+                {
+                    "id": "7b",
+                    "type": "under",
+                    "for": "under",
+                    "name": "Under 0.5",
+                    "display": "Under 0.5"
+                }
+            ]
+        },
+        {
+            "id": "8",
+            "label": "Over 1.5",
+            "results": [
+                {
+                    "id": "8a",
+                    "type": "over",
+                    "for": "over",
+                    "name": "Over 1.5",
+                    "display": "Over 1.5"
+                },
+                {
+                    "id": "8b",
+                    "type": "under",
+                    "for": "under",
+                    "name": "Under 1.5",
+                    "display": "Under 1.5"
+                }
+            ]
+        },
+        {
+            "id": "9",
+            "label": "Over 2.5",
+            "results": [
+                {
+                    "id": "9a",
+                    "type": "over",
+                    "for": "over",
+                    "name": "Over 2.5",
+                    "display": "Over 2.5"
+                },
+                {
+                    "id": "9b",
+                    "type": "under",
+                    "for": "under",
+                    "name": "Under 2.5",
+                    "display": "Under 2.5"
+                }
+            ]
+        },
+        {
+            "id": "10",
+            "label": "Over 3.5",
+            "results": [
+                {
+                    "id": "10a",
+                    "type": "over",
+                    "for": "over",
+                    "name": "Over 3.5",
+                    "display": "Over 3.5"
+                },
+                {
+                    "id": "10b",
+                    "type": "under",
+                    "for": "under",
+                    "name": "Under 3.5",
+                    "display": "Under 3.5"
+                }
+            ]
+        },
+        {
+            "id": "11",
+            "label": "Over 4.5",
+            "results": [
+                {
+                    "id": "11a",
+                    "type": "over",
+                    "for": "over",
+                    "name": "Over 4.5",
+                    "display": "Over 4.5"
+                },
+                {
+                    "id": "11b",
+                    "type": "under",
+                    "for": "under",
+                    "name": "Under 4.5",
+                    "display": "Under 4.5"
+                }
+            ]
+        },
+        {
+            "id": "12",
+            "label": "Over 5.5",
+            "results": [
+                {
+                    "id": "12a",
+                    "type": "over",
+                    "for": "over",
+                    "name": "Over 5.5",
+                    "display": "Over 5.5"
+                },
+                {
+                    "id": "12b",
+                    "type": "under",
+                    "for": "under",
+                    "name": "Under 5.5",
+                    "display": "Under 5.5"
+                }
+            ]
+        }
+       ]
+    }
+]

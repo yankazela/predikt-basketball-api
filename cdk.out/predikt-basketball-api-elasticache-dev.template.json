@@ -1,0 +1,66 @@
+{
+ "Resources": {
+  "SGstoragedevDFEB7EEA": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Lambda",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Fn::ImportValue": "predikt-global-config-vpc-dev"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-elasticache-dev/SG-storage-dev/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/zPSMzQx0jNUTCwv1k1OydbNyUzSqw4uSUzO1glKLc4vLUpO1QHKxacmGwHFU5NLizJLKt2L8ksLdJzT8lAEakEiME21Onn5Kal6WcX6ZYYWekBkoJhVnJmpW1SaV5KZm6oXBKEBewl+ZX8AAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-elasticache-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

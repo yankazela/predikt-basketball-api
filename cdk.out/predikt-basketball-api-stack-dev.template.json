@@ -1,0 +1,3841 @@
+{
+ "Resources": {
+  "ApiGateway11E7F47B": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "Basketball API Gateway",
+    "Name": "predikt-basketball-api-gateway-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Resource"
+   }
+  },
+  "ApiGatewayDeploymentA26796E89d9c0b3f52795e366df5b7ae09c15585": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Basketball API Gateway",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "DependsOn": [
+    "ApiGatewayapibasketballfeaturedGET3565FB41",
+    "ApiGatewayapibasketballfeaturedOPTIONSBFB90515",
+    "ApiGatewayapibasketballfeaturedE1B3A32B",
+    "ApiGatewayapibasketballgamescompetitionIdseasonGET78BB0FA2",
+    "ApiGatewayapibasketballgamescompetitionIdseasonOPTIONS74373C8D",
+    "ApiGatewayapibasketballgamescompetitionIdseasonDDD5A62B",
+    "ApiGatewayapibasketballgamescompetitionIdOPTIONS805573E8",
+    "ApiGatewayapibasketballgamescompetitionId86E9BDE0",
+    "ApiGatewayapibasketballgamesOPTIONSBCC5CFFF",
+    "ApiGatewayapibasketballgamesPOSTEA14494A",
+    "ApiGatewayapibasketballgames68F89807",
+    "ApiGatewayapibasketballlivegamesGET4470831A",
+    "ApiGatewayapibasketballlivegamesOPTIONSB0B218AF",
+    "ApiGatewayapibasketballlivegames104CFA4D",
+    "ApiGatewayapibasketballOPTIONS76F2F7A4",
+    "ApiGatewayapibasketballpredictionconfigsGET4D557F20",
+    "ApiGatewayapibasketballpredictionconfigsOPTIONSD32C8A7E",
+    "ApiGatewayapibasketballpredictionconfigsA9FBD1D2",
+    "ApiGatewayapibasketballpredictionOPTIONSA5A738D7",
+    "ApiGatewayapibasketballprediction71CB3464",
+    "ApiGatewayapibasketballpredictionresultsGET144176BC",
+    "ApiGatewayapibasketballpredictionresultsOPTIONS47D39546",
+    "ApiGatewayapibasketballpredictionresults2443272C",
+    "ApiGatewayapibasketballpredictionsOPTIONS0927B78F",
+    "ApiGatewayapibasketballpredictionsPOST76478607",
+    "ApiGatewayapibasketballpredictionsD2CCB835",
+    "ApiGatewayapibasketballBFE1552E",
+    "ApiGatewayapiOPTIONSA7CF6F65",
+    "ApiGatewayapiBD54C415",
+    "ApiGatewayOPTIONSFAD6DF6F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Deployment/Resource"
+   }
+  },
+  "ApiGatewayDeploymentStagedev5A0070C9": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "ApiGatewayDeploymentA26796E89d9c0b3f52795e366df5b7ae09c15585"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    },
+    "StageName": "dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/DeploymentStage.dev/Resource"
+   }
+  },
+  "ApiGatewayOPTIONSFAD6DF6F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "ApiGateway11E7F47B",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapiBD54C415": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "ApiGateway11E7F47B",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "api",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/Resource"
+   }
+  },
+  "ApiGatewayapiOPTIONSA7CF6F65": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapiBD54C415"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballBFE1552E": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapiBD54C415"
+    },
+    "PathPart": "basketball",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/Resource"
+   }
+  },
+  "ApiGatewayapibasketballOPTIONS76F2F7A4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballBFE1552E"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballgames68F89807": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballBFE1552E"
+    },
+    "PathPart": "games",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/Resource"
+   }
+  },
+  "ApiGatewayapibasketballgamesOPTIONSBCC5CFFF": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballgames68F89807"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballgamesPOSTApiPermissionprediktbasketballapistackdevApiGateway0A16F925POSTapibasketballgames69A2B441": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchbatchgamescompetitionsdevE4B475EC",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/POST/api/basketball/games"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/POST/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.POST..api.basketball.games"
+   }
+  },
+  "ApiGatewayapibasketballgamesPOSTApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925POSTapibasketballgamesE203E739": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchbatchgamescompetitionsdevE4B475EC",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/POST/api/basketball/games"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/POST/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.POST..api.basketball.games"
+   }
+  },
+  "ApiGatewayapibasketballgamesPOSTEA14494A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktbasketballapiauthdev"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktbasketballapifetchbatchgamescompetitionsdevE4B475EC",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballgames68F89807"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/POST/Resource"
+   }
+  },
+  "ApiGatewayapibasketballgamescompetitionId86E9BDE0": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballgames68F89807"
+    },
+    "PathPart": "{competitionId}",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/Resource"
+   }
+  },
+  "ApiGatewayapibasketballgamescompetitionIdOPTIONS805573E8": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballgamescompetitionId86E9BDE0"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballgamescompetitionIdseasonDDD5A62B": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballgamescompetitionId86E9BDE0"
+    },
+    "PathPart": "{season}",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/Resource"
+   }
+  },
+  "ApiGatewayapibasketballgamescompetitionIdseasonOPTIONS74373C8D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballgamescompetitionIdseasonDDD5A62B"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballgamescompetitionIdseasonGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballgamescompetitionIdseason3D41A367": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchgamecompetitionsdev0D39AC35",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/basketball/games/*/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.games.{competitionId}.{season}"
+   }
+  },
+  "ApiGatewayapibasketballgamescompetitionIdseasonGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballgamescompetitionIdseason215BF1CB": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchgamecompetitionsdev0D39AC35",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/basketball/games/*/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.games.{competitionId}.{season}"
+   }
+  },
+  "ApiGatewayapibasketballgamescompetitionIdseasonGET78BB0FA2": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktbasketballapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktbasketballapifetchgamecompetitionsdev0D39AC35",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballgamescompetitionIdseasonDDD5A62B"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/games/{competitionId}/{season}/GET/Resource"
+   }
+  },
+  "ApiGatewayapibasketballfeaturedE1B3A32B": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballBFE1552E"
+    },
+    "PathPart": "featured",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/Resource"
+   }
+  },
+  "ApiGatewayapibasketballfeaturedOPTIONSBFB90515": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballfeaturedE1B3A32B"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballfeaturedGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballfeatured681FDA16": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetfeaturedgamesdev365376E5",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/basketball/featured"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.featured"
+   }
+  },
+  "ApiGatewayapibasketballfeaturedGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballfeatured781DD214": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetfeaturedgamesdev365376E5",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/basketball/featured"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.featured"
+   }
+  },
+  "ApiGatewayapibasketballfeaturedGET3565FB41": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktbasketballapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktbasketballapigetfeaturedgamesdev365376E5",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballfeaturedE1B3A32B"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/featured/GET/Resource"
+   }
+  },
+  "ApiGatewayapibasketballprediction71CB3464": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballBFE1552E"
+    },
+    "PathPart": "prediction",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionOPTIONSA5A738D7": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballprediction71CB3464"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionconfigsA9FBD1D2": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballprediction71CB3464"
+    },
+    "PathPart": "configs",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionconfigsOPTIONSD32C8A7E": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballpredictionconfigsA9FBD1D2"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionconfigsGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballpredictionconfigsC10623FC": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetpredictionconfigsdevAC9D9F91",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/basketball/prediction/configs"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.prediction.configs"
+   }
+  },
+  "ApiGatewayapibasketballpredictionconfigsGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballpredictionconfigsB97F22D7": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetpredictionconfigsdevAC9D9F91",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/basketball/prediction/configs"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.prediction.configs"
+   }
+  },
+  "ApiGatewayapibasketballpredictionconfigsGET4D557F20": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktbasketballapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktbasketballapigetpredictionconfigsdevAC9D9F91",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballpredictionconfigsA9FBD1D2"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/configs/GET/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionresults2443272C": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballprediction71CB3464"
+    },
+    "PathPart": "results",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionresultsOPTIONS47D39546": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballpredictionresults2443272C"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionresultsGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballpredictionresults5A274D58": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetresultsconfigsdev3109AE04",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/basketball/prediction/results"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.prediction.results"
+   }
+  },
+  "ApiGatewayapibasketballpredictionresultsGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballpredictionresults45CC953B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetresultsconfigsdev3109AE04",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/basketball/prediction/results"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.prediction.results"
+   }
+  },
+  "ApiGatewayapibasketballpredictionresultsGET144176BC": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktbasketballapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktbasketballapigetresultsconfigsdev3109AE04",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballpredictionresults2443272C"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/prediction/results/GET/Resource"
+   }
+  },
+  "ApiGatewayapibasketballlivegames104CFA4D": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballBFE1552E"
+    },
+    "PathPart": "live-games",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/Resource"
+   }
+  },
+  "ApiGatewayapibasketballlivegamesOPTIONSB0B218AF": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballlivegames104CFA4D"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballlivegamesGETApiPermissionprediktbasketballapistackdevApiGateway0A16F925GETapibasketballlivegames807F9E36": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetcachedgamesdevFEC50D09",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/GET/api/basketball/live-games"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/GET/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.live-games"
+   }
+  },
+  "ApiGatewayapibasketballlivegamesGETApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925GETapibasketballlivegames8948710E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetcachedgamesdevFEC50D09",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/GET/api/basketball/live-games"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/GET/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.GET..api.basketball.live-games"
+   }
+  },
+  "ApiGatewayapibasketballlivegamesGET4470831A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktbasketballapiauthdev"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktbasketballapigetcachedgamesdevFEC50D09",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballlivegames104CFA4D"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/live-games/GET/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionsD2CCB835": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiGatewayapibasketballBFE1552E"
+    },
+    "PathPart": "predictions",
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionsOPTIONS0927B78F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballpredictionsD2CCB835"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/OPTIONS/Resource"
+   }
+  },
+  "ApiGatewayapibasketballpredictionsPOSTApiPermissionprediktbasketballapistackdevApiGateway0A16F925POSTapibasketballpredictionsEED77ABE": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapicreatepredictiondev9CD8E7BA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/",
+       {
+        "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+       },
+       "/POST/api/basketball/predictions"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/POST/ApiPermission.prediktbasketballapistackdevApiGateway0A16F925.POST..api.basketball.predictions"
+   }
+  },
+  "ApiGatewayapibasketballpredictionsPOSTApiPermissionTestprediktbasketballapistackdevApiGateway0A16F925POSTapibasketballpredictionsD03683EE": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapicreatepredictiondev9CD8E7BA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:216661146730:",
+       {
+        "Ref": "ApiGateway11E7F47B"
+       },
+       "/test-invoke-stage/POST/api/basketball/predictions"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/POST/ApiPermission.Test.prediktbasketballapistackdevApiGateway0A16F925.POST..api.basketball.predictions"
+   }
+  },
+  "ApiGatewayapibasketballpredictionsPOST76478607": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "prediktbasketballapiauthdev"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "prediktbasketballapicreatepredictiondev9CD8E7BA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiGatewayapibasketballpredictionsD2CCB835"
+    },
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ApiGateway/Default/api/basketball/predictions/POST/Resource"
+   }
+  },
+  "SGapidevFB9DD1F5": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Lambda",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Fn::ImportValue": "predikt-global-config-vpc-dev"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/SG-api-dev/Resource"
+   }
+  },
+  "ImportedRedisSGfromprediktbasketballapistackdevSGapidevDBD9E60D63791D03AE39": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow Lambda to access Redis",
+    "FromPort": 6379,
+    "GroupId": {
+     "Fn::ImportValue": "RedisSecurityGroupId-dev"
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "SGapidevFB9DD1F5",
+      "GroupId"
+     ]
+    },
+    "ToPort": 6379
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/ImportedRedisSG/from prediktbasketballapistackdevSGapidevDBD9E60D:6379"
+   }
+  },
+  "prediktbasketballapifetchgamecompetitionsdevServiceRole2B77132F": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-game-competitions-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapifetchgamecompetitionsdevServiceRoleDefaultPolicyE0F41EAE": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapifetchgamecompetitionsdevServiceRoleDefaultPolicyE0F41EAE",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapifetchgamecompetitionsdevServiceRole2B77132F"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-game-competitions-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapifetchgamecompetitionsdev0D39AC35": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "88edd7e0f43d66e9e2dbbca66ff0df3f1cf3a64bf95f37ec0168f2b969c1dc5d.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchgamecompetitionsdevServiceRole2B77132F",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapifetchgamecompetitionsdevServiceRoleDefaultPolicyE0F41EAE",
+    "prediktbasketballapifetchgamecompetitionsdevServiceRole2B77132F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-game-competitions-dev/Resource",
+    "aws:asset:path": "asset.88edd7e0f43d66e9e2dbbca66ff0df3f1cf3a64bf95f37ec0168f2b969c1dc5d",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapifetchbatchgamescompetitionsdevServiceRole6D79A202": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-batch-games-competitions-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapifetchbatchgamescompetitionsdevServiceRoleDefaultPolicy98FE1029": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapifetchbatchgamescompetitionsdevServiceRoleDefaultPolicy98FE1029",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapifetchbatchgamescompetitionsdevServiceRole6D79A202"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-batch-games-competitions-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapifetchbatchgamescompetitionsdevE4B475EC": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "88edd7e0f43d66e9e2dbbca66ff0df3f1cf3a64bf95f37ec0168f2b969c1dc5d.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetchBatch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchbatchgamescompetitionsdevServiceRole6D79A202",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapifetchbatchgamescompetitionsdevServiceRoleDefaultPolicy98FE1029",
+    "prediktbasketballapifetchbatchgamescompetitionsdevServiceRole6D79A202"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-batch-games-competitions-dev/Resource",
+    "aws:asset:path": "asset.88edd7e0f43d66e9e2dbbca66ff0df3f1cf3a64bf95f37ec0168f2b969c1dc5d",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapigetcachedgamesdevServiceRole16238FC6": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-cached-games-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapigetcachedgamesdevServiceRoleDefaultPolicyFEDF6D94": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapigetcachedgamesdevServiceRoleDefaultPolicyFEDF6D94",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapigetcachedgamesdevServiceRole16238FC6"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-cached-games-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapigetcachedgamesdevFEC50D09": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "7f550fe29dcc4b247ccd01348fb9d55880ef5c71f90282503cabca65bd774355.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.getCachedGames",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetcachedgamesdevServiceRole16238FC6",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapigetcachedgamesdevServiceRoleDefaultPolicyFEDF6D94",
+    "prediktbasketballapigetcachedgamesdevServiceRole16238FC6"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-cached-games-dev/Resource",
+    "aws:asset:path": "asset.7f550fe29dcc4b247ccd01348fb9d55880ef5c71f90282503cabca65bd774355",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapifetchlivegamesdevServiceRole658FFEAD": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-live-games-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapifetchlivegamesdevServiceRoleDefaultPolicy3680309E": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballLiveGames-dev"
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapifetchlivegamesdevServiceRoleDefaultPolicy3680309E",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapifetchlivegamesdevServiceRole658FFEAD"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-live-games-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapifetchlivegamesdev175C8BAF": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "7f550fe29dcc4b247ccd01348fb9d55880ef5c71f90282503cabca65bd774355.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "LIVE_GAMES_TABLE_NAME": {
+       "Fn::Select": [
+        1,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballLiveGames-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchlivegamesdevServiceRole658FFEAD",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapifetchlivegamesdevServiceRoleDefaultPolicy3680309E",
+    "prediktbasketballapifetchlivegamesdevServiceRole658FFEAD"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-live-games-dev/Resource",
+    "aws:asset:path": "asset.7f550fe29dcc4b247ccd01348fb9d55880ef5c71f90282503cabca65bd774355",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapicreatepredictiondevServiceRole9D2A0374": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-create-prediction-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapicreatepredictiondevServiceRoleDefaultPolicy0A797D84": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballPredictions-dev"
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapicreatepredictiondevServiceRoleDefaultPolicy0A797D84",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapicreatepredictiondevServiceRole9D2A0374"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-create-prediction-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapicreatepredictiondev9CD8E7BA": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "82ed31649b4d8e82294c13c7522bab6c35770e27916ff1277ad3a0131e12c844.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "PREDICTIONS_TABLE_NAME": {
+       "Fn::Select": [
+        1,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballPredictions-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.create",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapicreatepredictiondevServiceRole9D2A0374",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapicreatepredictiondevServiceRoleDefaultPolicy0A797D84",
+    "prediktbasketballapicreatepredictiondevServiceRole9D2A0374"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-create-prediction-dev/Resource",
+    "aws:asset:path": "asset.82ed31649b4d8e82294c13c7522bab6c35770e27916ff1277ad3a0131e12c844",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapifetchareasdevServiceRole48F6AF20": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-areas-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapifetchareasdevServiceRoleDefaultPolicy759B85A5": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapifetchareasdevServiceRoleDefaultPolicy759B85A5",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapifetchareasdevServiceRole48F6AF20"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-areas-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapifetchareasdevB4BF17DB": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "5b674dadb803df4e0780eb7414fcd7479f3e72fe8057c8713577eaae520dffa6.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchareasdevServiceRole48F6AF20",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapifetchareasdevServiceRoleDefaultPolicy759B85A5",
+    "prediktbasketballapifetchareasdevServiceRole48F6AF20"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-areas-dev/Resource",
+    "aws:asset:path": "asset.5b674dadb803df4e0780eb7414fcd7479f3e72fe8057c8713577eaae520dffa6",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapifetchcompetitionsdevServiceRoleB384735B": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-competitions-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapifetchcompetitionsdevServiceRoleDefaultPolicyAEC490C9": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapifetchcompetitionsdevServiceRoleDefaultPolicyAEC490C9",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapifetchcompetitionsdevServiceRoleB384735B"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-competitions-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapifetchcompetitionsdev863D2EAE": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "06b24bd5bec4122ee8f776616b63ef6dc5048cdd94a2e263020318bbb7510270.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchcompetitionsdevServiceRoleB384735B",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapifetchcompetitionsdevServiceRoleDefaultPolicyAEC490C9",
+    "prediktbasketballapifetchcompetitionsdevServiceRoleB384735B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-competitions-dev/Resource",
+    "aws:asset:path": "asset.06b24bd5bec4122ee8f776616b63ef6dc5048cdd94a2e263020318bbb7510270",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapifetchfeaturedgamesdevServiceRoleB9480190": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-featured-games-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapifetchfeaturedgamesdevServiceRoleDefaultPolicyCC37871F": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapifetchfeaturedgamesdevServiceRoleDefaultPolicyCC37871F",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapifetchfeaturedgamesdevServiceRoleB9480190"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-featured-games-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapifetchfeaturedgamesdev31490314": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "8b7819d5c5845a5be33a9f358a2ecb03d09a0cfc6a22cbee607751d495d7863e.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.fetch",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchfeaturedgamesdevServiceRoleB9480190",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapifetchfeaturedgamesdevServiceRoleDefaultPolicyCC37871F",
+    "prediktbasketballapifetchfeaturedgamesdevServiceRoleB9480190"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-fetch-featured-games-dev/Resource",
+    "aws:asset:path": "asset.8b7819d5c5845a5be33a9f358a2ecb03d09a0cfc6a22cbee607751d495d7863e",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapigetfeaturedgamesdevServiceRole45AD8211": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-featured-games-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapigetfeaturedgamesdevServiceRoleDefaultPolicy1CD6C60B": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapigetfeaturedgamesdevServiceRoleDefaultPolicy1CD6C60B",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapigetfeaturedgamesdevServiceRole45AD8211"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-featured-games-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapigetfeaturedgamesdev365376E5": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "8b7819d5c5845a5be33a9f358a2ecb03d09a0cfc6a22cbee607751d495d7863e.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.get",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetfeaturedgamesdevServiceRole45AD8211",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapigetfeaturedgamesdevServiceRoleDefaultPolicy1CD6C60B",
+    "prediktbasketballapigetfeaturedgamesdevServiceRole45AD8211"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-featured-games-dev/Resource",
+    "aws:asset:path": "asset.8b7819d5c5845a5be33a9f358a2ecb03d09a0cfc6a22cbee607751d495d7863e",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapigetpredictionconfigsdevServiceRole43394CF3": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-prediction-configs-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapigetpredictionconfigsdevServiceRoleDefaultPolicy81C8F60A": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapigetpredictionconfigsdevServiceRoleDefaultPolicy81C8F60A",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapigetpredictionconfigsdevServiceRole43394CF3"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-prediction-configs-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapigetpredictionconfigsdevAC9D9F91": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "bc7f0121cdcfbadbfa0c064d686a38209774740c5b8f66455c15ff85624efc63.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.get",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetpredictionconfigsdevServiceRole43394CF3",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapigetpredictionconfigsdevServiceRoleDefaultPolicy81C8F60A",
+    "prediktbasketballapigetpredictionconfigsdevServiceRole43394CF3"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-prediction-configs-dev/Resource",
+    "aws:asset:path": "asset.bc7f0121cdcfbadbfa0c064d686a38209774740c5b8f66455c15ff85624efc63",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapigetresultsconfigsdevServiceRole7141E6AF": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-results-configs-dev/ServiceRole/Resource"
+   }
+  },
+  "prediktbasketballapigetresultsconfigsdevServiceRoleDefaultPolicy4F2DA447": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "PrediktBasketballStorage-dev"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "PrediktBasketballStorage-dev"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "predikt-global-config-SecretArn-dev"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "prediktbasketballapigetresultsconfigsdevServiceRoleDefaultPolicy4F2DA447",
+    "Roles": [
+     {
+      "Ref": "prediktbasketballapigetresultsconfigsdevServiceRole7141E6AF"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-results-configs-dev/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "prediktbasketballapigetresultsconfigsdev3109AE04": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-216661146730-us-east-1",
+     "S3Key": "bc7f0121cdcfbadbfa0c064d686a38209774740c5b8f66455c15ff85624efc63.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "SECRET_NAME": {
+       "Fn::ImportValue": "predikt-global-config-SecretName-dev"
+      },
+      "BUCKET_NAME": {
+       "Fn::Select": [
+        0,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "PrediktBasketballStorage-dev"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Handler": "index.getResultTypes",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "prediktbasketballapigetresultsconfigsdevServiceRole7141E6AF",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "SGapidevFB9DD1F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": {
+      "Fn::Split": [
+       ",",
+       {
+        "Fn::ImportValue": "predikt-global-config-subnets-dev"
+       }
+      ]
+     }
+    }
+   },
+   "DependsOn": [
+    "prediktbasketballapigetresultsconfigsdevServiceRoleDefaultPolicy4F2DA447",
+    "prediktbasketballapigetresultsconfigsdevServiceRole7141E6AF"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-get-results-configs-dev/Resource",
+    "aws:asset:path": "asset.bc7f0121cdcfbadbfa0c064d686a38209774740c5b8f66455c15ff85624efc63",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "prediktbasketballapiauthdev": {
+   "Type": "AWS::ApiGateway::Authorizer",
+   "Properties": {
+    "IdentitySource": "method.request.header.Authorization",
+    "Name": "authorizer-dev",
+    "ProviderARNs": [
+     {
+      "Fn::ImportValue": "UserPoolArn-dev"
+     }
+    ],
+    "RestApiId": {
+     "Ref": "ApiGateway11E7F47B"
+    },
+    "Type": "COGNITO_USER_POOLS"
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/predikt-basketball-api-auth-dev"
+   }
+  },
+  "Every5MinutesRuleE160EFDC": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "cron(*/5 * * * ? *)",
+    "State": "DISABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "prediktbasketballapifetchlivegamesdev175C8BAF",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/Every5MinutesRule/Resource"
+   }
+  },
+  "Every5MinutesRuleAllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchlivegamesdevD6F55FC9BD69F0AB": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchlivegamesdev175C8BAF",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "Every5MinutesRuleE160EFDC",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/Every5MinutesRule/AllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchlivegamesdevD6F55FC9"
+   }
+  },
+  "Every48HoursRule02B400B8": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "rate(2 days)",
+    "State": "DISABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "prediktbasketballapifetchareasdevB4BF17DB",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     },
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "prediktbasketballapifetchcompetitionsdev863D2EAE",
+        "Arn"
+       ]
+      },
+      "Id": "Target1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/Every48HoursRule/Resource"
+   }
+  },
+  "Every48HoursRuleAllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchareasdev6FAAF14E322FE774": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchareasdevB4BF17DB",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "Every48HoursRule02B400B8",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/Every48HoursRule/AllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchareasdev6FAAF14E"
+   }
+  },
+  "Every48HoursRuleAllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchcompetitionsdev1E539AE4A23CDE91": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchcompetitionsdev863D2EAE",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "Every48HoursRule02B400B8",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/Every48HoursRule/AllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchcompetitionsdev1E539AE4"
+   }
+  },
+  "Every12HoursRule61FC3717": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "rate(12 hours)",
+    "State": "DISABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "prediktbasketballapifetchfeaturedgamesdev31490314",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/Every12HoursRule/Resource"
+   }
+  },
+  "Every12HoursRuleAllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchfeaturedgamesdev7D9A84CE278C1DCF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "prediktbasketballapifetchfeaturedgamesdev31490314",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "Every12HoursRule61FC3717",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/Every12HoursRule/AllowEventRuleprediktbasketballapistackdevprediktbasketballapifetchfeaturedgamesdev7D9A84CE"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/32QTU/DMAyGf8vuaaCFA9cNBOKAmAb3KU1N57VNqjjZVKr8d5y1hZ2QIvnx6w85byHz+0LmK3WmTFdN1mIpxw+vdCNY2o+qx1p5OKtBjjsgv+5RPH6ZBZ+gb+3QgfFJvcp4RQ1Jm4D7bXAaNopAvIE/2CoVZ1qq8+ZfXgcuO/wGF0WrurJScmR5C65DIrRGPAejfQKWF44CdMGfAB0c+uHF2dBfLvlXeDW1A6IoqsGozlal/FRlOx1Md3ITdAP+kqHq2AvbTuemuLUt6iGlE0We2Csi8CTXKQg4sSnEY2Ee4xhjovfg++D/LLj0J9PQ1Nd+RGFsBfJIN6f8QfK7XR0JMXPBeOxA7qb4A1AAwvzQAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "predikt-basketball-api-stack-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ApiGatewayEndpoint5AA8EC3A": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "ApiGateway11E7F47B"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ApiGatewayDeploymentStagedev5A0070C9"
+      },
+      "/"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
